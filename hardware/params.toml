@@ -1,0 +1,119 @@
+# The only place with numbers. Units are in the names. Tags: [design] our choice, [measure] typical value to check on the real part,
+# [owned] used and proven in another Olivaw robot. Who may change what: docs/spec.md, "The two halves".
+
+[size]                          # Body
+footprint_max_mm = 95.0         # [design] fits beside a keyboard
+height_max_mm = 150.0           # [design]
+head_mass_max_g = 120.0         # [design] with displays, servo and trim coins; it is balanced, so only its inertia counts
+min_wall_mm = 1.6               # [design]
+
+[joints]                        # Body, after the collision check
+yaw_min_deg = -80.0             # [design]
+yaw_max_deg = 80.0              # [design]
+pitch_min_deg = -20.0           # [design] looks down at the keyboard
+pitch_max_deg = 30.0            # [design] looks up at a standing person
+pitch_axis_z_mm = 84.5          # [design]
+balance_offset_max_mm = 2.0     # [design] head's centre of mass to the pitch axis: stays put with the servo off
+
+[fit]                           # Body. For the owner's Ender-3 V3 KE, PLA+, "fit" preset (0.20 mm layers)
+insert_hole_mm = 4.0            # [owned] POTRO: M3 heat-set insert 4.6 x 5.7
+insert_hole_side_mm = 4.2       # [measure] the same where the hole prints lying on its side: loses about one layer: fit test
+insert_depth_mm = 6.0           # [owned] POTRO
+screw_hole_mm = 3.4             # [owned] POTRO: M3 passes freely
+bearing_623_seat_mm = 10.30     # [owned] POTRO: gauge printed on 25 December 2026, 10.25 is tight, 10.40 is loose
+servo_pocket_mm = 0.4           # [measure] added to the MG90S body, both sides together: fit test
+horn_pocket_mm = 0.25           # [measure] added to the horn's outline, both sides together: fit test
+servo_screw_hole_mm = 1.7       # [measure] the servo's own self-tapping screws
+display_pocket_mm = 0.5         # [measure] added to the 28 x 28 mm board
+sliding_mm = 0.4                # [design] between parts that move past each other
+glue_mm = 0.15                  # [design] per side, for pieces that sit in a recess
+filament_pin_mm = 1.95          # [owned] POTRO: a piece of 1.75 mm filament as a pin
+
+[base]                          # Body
+half_width_mm = 43.6            # [design] octagon, across the flats / 2, at the widest
+floor_mm = 2.4                  # [design] bottom plate
+foot_mm = 3.4                   # [design] TPU ring under it: grip, and it hides the screw heads
+yaw_stop_deg = 84.0             # [design] the wire grommet meets the end of its slot: the last stop, after the firmware's
+roof_z_mm = 37.0                # [design] the board must pass under the yaw servo
+coin_max_mm = 24.5              # [design] the two ballast wells: Colombian 100, 200 and 500 peso coins, or a US quarter
+name_text = "BUHO"              # [design] raised letters on the name plate at the back
+name_size_mm = 8.0              # [design] font size, the letters are about 0.7 of it high
+ballast_g = 100.0               # [design] both wells together, about 7 coins of 500 pesos (7.1 g [measure]) in each
+
+[head]                          # Body
+half_width_mm = 31.5            # [design]
+eye_spacing_mm = 30.0           # [design] centre to centre
+wall_mm = 2.0                   # [design]
+trim_g = 14.0                   # [design] in the pocket behind the head, two coins of 500 pesos: until it stays level by itself
+
+[motion]                        # Brain
+yaw_speed_max_dps = 180.0       # [design]
+pitch_speed_max_dps = 120.0     # [design]
+accel_max_dps2 = 900.0          # [design]
+speed_budget = 1.25             # [design] both joints together, in shares of their own top speed: never both at full effort
+attach_stagger_ms = 120         # [design] the second servo is switched on this much later
+settle_off_ms = 400             # [design] still for this long: PWM off
+host_timeout_s = 15             # [design] nothing from the computer: sleep
+yaw_sign = 1.0                  # [measure] 1 or -1: which way the servo turns, depends on how it is mounted; `buho bench yaw` shows it
+pitch_sign = 1.0                # [measure] the same
+control_period_ms = 20          # [design] one servo period
+frame_period_ms = 40            # [design] eyes, 25 pictures a second
+
+[attitudes]                     # Brain. Where the head rests, degrees, inside [joints]
+idle_pitch_deg = 4.0            # [design]
+work_pitch_deg = -8.0           # [design] eyes on the desk
+attention_pitch_deg = 14.0      # [design] looks up at you
+sleep_pitch_deg = -18.0         # [design] chin down; also where it is parked before the servos go off
+
+[behaviour]                     # Brain
+remind_after_s = [20, 60, 180, 600] # [design] needs_you: asks again this long after the first time, then only the eyes
+message_cooldown_s = 20         # [design] same source again within this time: no second reaction
+done_cooldown_s = 3             # [design]
+ask_cooldown_s = 3              # [design]
+short_job_s = 10                # [design] a job that took less than this ends with the eyes only, the head does not move
+working_ttl_s = 1800            # [design] no news of a job for this long: forget it
+doze_after_s = 600              # [design] nothing to do for this long: sleep, although the computer is there
+screen_off_after_s = 600        # [design] asleep for this long: displays dark, OLEDs wear out
+stale_after_s = 15              # [design] a short reaction that had to wait longer than this is not played any more
+fidget_every_s = [90, 240]      # [design] awake and idle: a small look around, at random between these two
+bright_percent = 60             # [design] displays
+bright_quiet_percent = 8        # [design] displays in quiet hours
+
+[sim]                           # Brain. Only for the picture on the simulator page; the first two follow hardware/cad/layout.py
+glass_x_mm = 16.05              # [design] front of the glass, head frame
+eye_z_mm = 0.4                  # [design] middle of the lit area, head frame
+lit_width_mm = 21.74            # [measure] lit area of a 0.96 inch display
+lit_height_mm = 10.86           # [measure]
+
+[servo]
+model = "MG90S"
+period_us = 20000               # [owned] lazaro
+min_us = 500                    # [owned] lazaro
+max_us = 2500                   # [owned] lazaro
+us_per_deg = 11.111             # [owned] lazaro, trims are kept in the robot's flash
+mass_g = 13.4                   # datasheet
+
+[power]
+vbus_v = 5.0
+source_resistance_ohm = 0.35    # [owned] lazaro: port, cable and connector
+mcu_current_a = 0.10            # [measure] ESP32-S2, radio off
+display_current_a = 0.02        # [measure] each
+servo_budget_a = 0.6            # [design] both together, sustained; a USB 2 port gives 0.5 A in all, a USB-C port more
+bulk_capacitor_uf = 1000        # [design] across the servo supply
+
+[displays]
+model = "SSD1306 0.96 inch I2C"
+count = 2
+address = 0x3C                  # [measure] both, so one bus each
+
+[pins]                          # Brain. Lolin S2 Mini (ESP32-S2FN4R2)
+board = "Lolin S2 Mini"
+servo_yaw_gpio = 16             # [owned] lazaro
+servo_pitch_gpio = 18           # [owned] lazaro
+eye_left_sda_gpio = 33          # [owned] sesame, lazaro
+eye_left_scl_gpio = 35          # [owned] sesame, lazaro
+led_gpio = 15                   # [owned]
+eye_right_sda_gpio = 37         # [design] second I2C controller; no strapping pin
+eye_right_scl_gpio = 39         # [design]
+touch_gpio = 4                  # [design] copper tape inside the head, or a button to GND: the same pin and firmware
+buzzer_gpio = 17                # [design] optional passive buzzer through a transistor (olivaw-voice)

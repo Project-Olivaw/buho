@@ -1,0 +1,63 @@
+# buho: everything that runs or can be tested on the computer.
+#
+# buho-params, buho-proto and buho-core are no_std and run on the robot too. `firmware/` is a workspace of its own, built only for
+# the ESP32-S2 with the esp toolchain.
+#
+# Everything: scripts/verify.sh
+[workspace]
+resolver = "2"
+members = ["crates/buho-params", "crates/buho-proto", "crates/buho-core", "crates/buho"]
+exclude = ["firmware"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "MIT"
+
+[workspace.dependencies]
+buho-params = { path = "crates/buho-params" }
+buho-proto = { path = "crates/buho-proto" }
+buho-core = { path = "crates/buho-core" }
+# The eyes and the voice of the other Olivaw robots, from their public repositories at a fixed commit: a clone of this repository alone
+# builds. To work on both at once, use a [patch] section in your own ~/.cargo/config.toml.
+eyes-core = { git = "https://github.com/Project-Olivaw/olivaw-eyes", rev = "cdc98c74966a8d63354ea441486cab93dd317d84" }
+voice-core = { git = "https://github.com/Project-Olivaw/olivaw-voice", rev = "a772cb629f638cb9f489955a1b3ec04d63e9b6c5" }
+voice-buzzer = { git = "https://github.com/Project-Olivaw/olivaw-voice", rev = "a772cb629f638cb9f489955a1b3ec04d63e9b6c5" }
+heapless = "0.9"
+libm = "0.2"
+serde = { version = "1", default-features = false, features = ["derive"] }
+serde-json-core = "0.6"
+serde_json = "1"
+toml = "0.9"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+module_name_repetitions = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_sign_loss = "allow"
+cast_lossless = "allow"
+cast_precision_loss = "allow"
+doc_markdown = "allow"
+many_single_char_names = "allow"
+similar_names = "allow"
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+match_same_arms = "allow"
+too_many_lines = "allow"
+struct_excessive_bools = "allow"
+float_cmp = "allow"               # positions are set to the target exactly when they arrive
+manual_is_multiple_of = "allow"
+needless_range_loop = "allow"     # two joints, several arrays
+redundant_closure_for_method_calls = "allow"
+
+[profile.dev]
+opt-level = 1
+debug = 1

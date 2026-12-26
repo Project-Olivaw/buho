@@ -1,0 +1,28 @@
+{"says": "Who are you?", "line": {"do": "hello", "v": 1}}
+{"says": "Still here", "line": {"do": "beat"}}
+{"says": "What are you doing?", "line": {"do": "status"}}
+{"says": "A job runs", "line": {"do": "state", "state": "working", "source": "run/build"}}
+{"says": "A job runs and may take two hours", "line": {"do": "state", "state": "working", "source": "run/render", "ttl_s": 7200}}
+{"says": "Somebody has to answer", "line": {"do": "state", "state": "needs_you", "source": "claude/1a2b3c4d", "priority": "high", "icon": "question", "id": 7}}
+{"says": "Three unread messages", "line": {"do": "state", "state": "message", "source": "mail", "count": 3, "icon": "mail"}}
+{"says": "Finished", "line": {"do": "state", "state": "done", "source": "run/build"}}
+{"says": "Finished badly", "line": {"do": "state", "state": "failed", "source": "run/build", "count": 2, "icon": "cross"}}
+{"says": "Forget this source", "line": {"do": "state", "state": "idle", "source": "run/build"}}
+{"says": "Forget this source and everything below it", "line": {"do": "clear", "source": "claude/1a2b3c4d/"}}
+{"says": "Forget all", "line": {"do": "clear"}}
+{"says": "The same as a pat", "line": {"do": "seen"}}
+{"says": "Look half left and a little up", "line": {"do": "look", "yaw": 40.0, "pitch": 10.0, "speed": 0.5, "hold_ms": 2000}}
+{"says": "Only nod down, with the defaults", "line": {"do": "look", "pitch": -10}}
+{"says": "An expression", "line": {"do": "face", "face": "love", "hold_ms": 4000}}
+{"says": "A picture and a number", "line": {"do": "show", "icon": "mail", "count": 12, "hold_ms": 2500}}
+{"says": "A short text", "line": {"do": "show", "icon": "clock", "text": "24:59", "hold_ms": 2500}}
+{"says": "The top strip of a drawing", "line": {"do": "page", "eye": "left", "page": 0, "data": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8gISIjJCUmJygpKissLS4vMDEyMzQ1Njc4OTo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFiY2RlZmdoaWprbG1ub3BxcnN0dXZ3eHl6e3x9fn8="}}
+{"says": "Show the drawing", "line": {"do": "show", "drawing": true, "hold_ms": 5000}}
+{"says": "Nod twice", "line": {"do": "move", "move": "nod", "times": 2}}
+{"says": "A sound", "line": {"do": "sound", "sound": "greeting"}}
+{"says": "Sound on, head still", "line": {"do": "mode", "mute": false, "still": true}}
+{"says": "Quiet hours and dimmer", "line": {"do": "mode", "quiet": true, "bright": 20}}
+{"says": "Stop and let go", "line": {"do": "stop"}}
+{"says": "Servos to the middle, to push the horns on", "line": {"do": "bench", "part": "centre"}}
+{"says": "Correct the middle and keep it", "line": {"do": "trim", "joint": "yaw", "deg": -3.5, "save": true}}
+{"says": "Unknown fields are ignored", "line": {"do": "beat", "colour": "red", "nested": {"a": [1, 2, {"b": null}]}}}

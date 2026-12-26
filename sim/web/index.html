@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desk robot simulator</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <section id="stage">
+    <canvas id="view" aria-label="The simulated robot. Click its head to pat it, drag to look around it."></canvas>
+    <p id="caption"><b id="showing">connecting</b><span id="detail"></span></p>
+    <p id="hint">Click: pat its head. Press longer: leave it alone. Drag: walk around it.</p>
+  </section>
+  <aside>
+    <section>
+      <h2>What a program would report</h2>
+      <div id="states" class="keys"></div>
+    </section>
+    <section>
+      <h2>Displays, as the robot draws them</h2>
+      <div id="screens">
+        <figure><canvas id="right" width="128" height="64"></canvas><figcaption>its right eye</figcaption></figure>
+        <figure><canvas id="left" width="128" height="64"></canvas><figcaption>its left eye</figcaption></figure>
+      </div>
+    </section>
+    <section>
+      <h2>Head</h2>
+      <label>turn <input id="yaw" type="range" step="1" value="0"><output id="yawout"></output></label>
+      <label>nod <input id="pitch" type="range" step="1" value="0"><output id="pitchout"></output></label>
+      <div class="row">
+        <select id="face" aria-label="Expression"></select>
+        <select id="move" aria-label="Move"></select>
+        <button id="mute" aria-pressed="false">sound</button>
+      </div>
+    </section>
+    <section id="logbox">
+      <h2>The same in a terminal</h2>
+      <pre id="log"></pre>
+    </section>
+  </aside>
+</main>
+</body>
+</html>

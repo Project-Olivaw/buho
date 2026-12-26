@@ -1,0 +1,238 @@
+# Every printed part of the desk robot: which plastic, with which care. `./print.sh` turns this into ready OrcaSlicer files and PRINT.md.
+# use:   fast (big shells, chassis) | show (armour) | strong (carries load) | fine (small visible detail) | fit (bearings, shafts, test pieces) | flex (TPU)
+# step:  beds are printed in this order. No part needs supports: they all lie as cad/build.py puts them (UP).
+
+max_hours = 7
+status = "**Sliced, not printed yet.** The robot has not been built."
+
+[steps]
+"1 fit test" = "Print this first and try it on the real parts: one MG90S, its horn, a 623ZZ bearing, an M3 insert, one display. If something does not fit, change the number in [fit] of params.toml, run cad.sh and print.sh, and try again."
+"2 mechanics" = "Everything that holds something. With this and the grip parts the robot already moves, without armour."
+"3 grip" = "TPU: dry the spool first, print slowly."
+"4 white shell" = "What people see. The base, the head and the front of the face."
+"5 orange" = "The two half rings hold the turntable down, so print them before you try the yaw joint."
+"6 orange with black tips" = "The printer stops once for black. Purge until no orange is left."
+"7 small black" = "Thin parts, thin layers."
+"8 yellow" = "The beak. Any warm colour will do."
+
+[[part]]
+stl = "cad/stl/test_servo_horn_insert.stl"
+spool = "black PLA+"
+use = "fit"
+step = "1 fit test"
+note = "test piece: servo opening, horn pocket, bearing seat, insert holes lying and standing."
+
+[[part]]
+stl = "cad/stl/test_display_pocket.stl"
+spool = "black PLA+"
+use = "fit"
+step = "1 fit test"
+note = "test piece: one display must drop in, glass up."
+
+[[part]]
+stl = "cad/stl/test_display_window.stl"
+spool = "black PLA+"
+use = "fit"
+step = "1 fit test"
+note = "test piece: lay it on the glass, the whole picture must show."
+
+[[part]]
+stl = "cad/stl/skull.stl"
+spool = "black PLA+"
+use = "fit"
+step = "2 mechanics"
+walls = "4"
+note = "prints on the face that looks forward."
+
+[[part]]
+stl = "cad/stl/turntable.stl"
+spool = "black PLA+"
+use = "strong"
+step = "2 mechanics"
+walls = "4"
+infill = "20%"
+
+[[part]]
+stl = "cad/stl/arm_left.stl"
+spool = "black PLA+"
+use = "fit"
+step = "2 mechanics"
+walls = "4"
+note = "the one with the long pocket for the servo horn."
+
+[[part]]
+stl = "cad/stl/arm_right.stl"
+spool = "black PLA+"
+use = "fit"
+step = "2 mechanics"
+walls = "4"
+note = "the one with the round seat for the bearing."
+
+[[part]]
+stl = "cad/stl/bottom_plate.stl"
+spool = "black PLA+"
+use = "show"
+step = "2 mechanics"
+
+[[part]]
+stl = "cad/stl/board_clamp.stl"
+spool = "black PLA+"
+use = "show"
+step = "2 mechanics"
+
+[[part]]
+stl = "cad/stl/iris.stl"
+spool = "black PLA+"
+use = "show"
+step = "2 mechanics"
+
+[[part]]
+stl = "cad/stl/foot_ring.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "3 grip"
+
+[[part]]
+stl = "cad/stl/grommet.stl"
+spool = "black TPU 95A"
+use = "flex"
+step = "3 grip"
+infill = "100%"
+
+[[part]]
+stl = "cad/stl/shell.stl"
+spool = "white PLA+"
+use = "show"
+step = "4 white shell"
+note = "prints with the roof on the bed. No supports."
+
+[[part]]
+stl = "cad/stl/slide_ring.stl"
+spool = "white PLA+"
+use = "show"
+step = "4 white shell"
+note = "the turntable slides on it: print it flat and clean, no glue on its upper face."
+
+[[part]]
+stl = "cad/stl/crown.stl"
+spool = "white PLA+"
+use = "show"
+step = "4 white shell"
+note = "prints upside down. No supports."
+
+[[part]]
+stl = "cad/stl/jaw.stl"
+spool = "white PLA+"
+use = "show"
+step = "4 white shell"
+
+[[part]]
+stl = "cad/stl/eye_frame.stl"
+spool = "white PLA+"
+use = "show"
+step = "4 white shell"
+
+[[part]]
+stl = "cad/stl/mask.stl"
+spool = "white PLA+"
+use = "show"
+step = "4 white shell"
+
+[[part]]
+stl = "cad/stl/ear_disc.stl"
+qty = 2
+spool = "white PLA+"
+use = "show"
+step = "4 white shell"
+
+[[part]]
+stl = "cad/stl/retainer.stl"
+qty = 2
+spool = "orange PLA+"
+use = "show"
+step = "5 orange"
+walls = "4"
+note = "prints upside down: the screw recesses lie on the bed."
+
+[[part]]
+stl = "cad/stl/brow_left.stl"
+spool = "orange PLA+"
+use = "show"
+step = "5 orange"
+
+[[part]]
+stl = "cad/stl/brow_right.stl"
+spool = "orange PLA+"
+use = "show"
+step = "5 orange"
+
+[[part]]
+stl = "cad/stl/feather_2.stl"
+spool = "orange PLA+"
+use = "fine"
+step = "5 orange"
+
+[[part]]
+stl = "cad/stl/ear_cap.stl"
+qty = 2
+spool = "orange PLA+"
+use = "fine"
+step = "5 orange"
+
+[[part]]
+stl = "cad/stl/breast.stl"
+spool = "orange PLA+"
+use = "show"
+step = "6 orange with black tips"
+swap_mm = 2.0
+swap_to = "black"
+
+[[part]]
+stl = "cad/stl/name_plate.stl"
+spool = "orange PLA+"
+use = "show"
+step = "6 orange with black tips"
+swap_mm = 2.0
+swap_to = "black"
+note = "the raised letters are the black layers above 2.0 mm."
+
+[[part]]
+stl = "cad/stl/toe.stl"
+qty = 5
+spool = "orange PLA+"
+use = "show"
+step = "6 orange with black tips"
+swap_mm = 8.0
+swap_to = "black"
+brim = "outer_only"
+
+[[part]]
+stl = "cad/stl/feather_1.stl"
+spool = "black PLA+"
+use = "fine"
+step = "7 small black"
+
+[[part]]
+stl = "cad/stl/feather_3.stl"
+spool = "black PLA+"
+use = "fine"
+step = "7 small black"
+
+[[part]]
+stl = "cad/stl/tuft_left.stl"
+spool = "black PLA+"
+use = "fine"
+step = "7 small black"
+
+[[part]]
+stl = "cad/stl/tuft_right.stl"
+spool = "black PLA+"
+use = "fine"
+step = "7 small black"
+
+[[part]]
+stl = "cad/stl/beak.stl"
+spool = "yellow Matte PLA"
+use = "fine"
+step = "8 yellow"
+brim = "outer_only"

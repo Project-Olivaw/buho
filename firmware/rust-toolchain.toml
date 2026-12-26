@@ -1,0 +1,3 @@
+[toolchain]
+# Rust with the Xtensa back end, installed by `espup install`. Run `. ~/export-esp.sh` first.
+channel = "esp"

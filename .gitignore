@@ -1,0 +1,9 @@
+.DS_Store
+
+# Built by cargo, pnpm and Python
+target/
+node_modules/
+dist/
+__pycache__/
+*.egg-info/
+.venv/

@@ -1,0 +1,18 @@
+[package]
+name = "buho-core"
+description = "The mind of the desk robot: states, reactions, moves, limits and pictures. no_std, no alloc, the same code in the robot and in the simulator"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+buho-params.workspace = true
+buho-proto.workspace = true
+eyes-core.workspace = true
+voice-core.workspace = true
+heapless.workspace = true
+libm.workspace = true
+
+[lints]
+workspace = true

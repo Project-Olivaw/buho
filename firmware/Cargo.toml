@@ -1,0 +1,63 @@
+[package]
+name = "buho-fw"
+description = "Firmware of the desk robot for the Lolin S2 Mini (ESP32-S2): a thin shell round buho-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+publish = false
+
+[workspace]
+
+# The esp-* crates are one pinned set, the same as in lazaro/firmware (esp-hal 1.2.2). Never bump one alone.
+[dependencies]
+esp-hal = { version = "=1.2.2", features = ["esp32s2", "unstable", "log-04"] }
+esp-rtos = { version = "=0.4.0", features = ["esp32s2", "embassy", "log-04"] }
+esp-bootloader-esp-idf = { version = "=0.6.0", features = ["esp32s2"] }
+esp-backtrace = { version = "=0.20.0", features = ["esp32s2", "panic-handler", "println"] }
+esp-println = { version = "=0.18.0", features = ["esp32s2", "log-04"] }
+esp-storage = { version = "=0.10.0", features = ["esp32s2", "embedded-storage"] }
+# Not used directly: 0.1.4 does not fit esp-storage 0.10.0, and cargo chooses it by itself.
+esp-rom-sys = { version = "=0.1.5", features = ["esp32s2"] }
+embassy-executor = "=0.10.0"
+embassy-time = "=0.5.1"
+embassy-sync = "=0.8.0"
+embassy-futures = "0.1.2"
+embassy-usb = { version = "=0.6.0", default-features = false }
+embassy-embedded-hal = { version = "=0.6.0", default-features = false }
+sequential-storage = "=8.0.2"
+static_cell = "2.1.1"
+critical-section = "1.2"
+heapless = "0.9"
+log = "0.4"
+buho-core = { path = "../crates/buho-core" }
+buho-params = { path = "../crates/buho-params" }
+buho-proto = { path = "../crates/buho-proto" }
+# The same commits as in ../Cargo.toml; scripts/verify.sh compares them.
+eyes-core = { git = "https://github.com/Project-Olivaw/olivaw-eyes", rev = "cdc98c74966a8d63354ea441486cab93dd317d84" }
+eyes-ssd1306 = { git = "https://github.com/Project-Olivaw/olivaw-eyes", rev = "cdc98c74966a8d63354ea441486cab93dd317d84" }
+voice-buzzer = { git = "https://github.com/Project-Olivaw/olivaw-voice", rev = "a772cb629f638cb9f489955a1b3ec04d63e9b6c5" }
+
+# esp-hal does not work well without optimisation.
+[profile.dev]
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug = 1
+debug-assertions = false
+incremental = false
+lto = "fat"
+opt-level = 3 # the S2 calculates with floats in software: the eyes need the speed, and the flash is large
+overflow-checks = false
+
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+cast_possible_truncation = "allow"
+doc_markdown = "allow"

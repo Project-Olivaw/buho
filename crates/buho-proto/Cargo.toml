@@ -1,0 +1,18 @@
+[package]
+name = "buho-proto"
+description = "The messages between the computer and the desk robot: JSON, one object per line, readable in a terminal. no_std, no alloc"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+heapless = { workspace = true, features = ["serde"] }
+serde.workspace = true
+serde-json-core.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+
+[lints]
+workspace = true

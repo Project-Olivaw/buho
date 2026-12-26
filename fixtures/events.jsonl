@@ -1,0 +1,8 @@
+{"says": "Who it is", "line": {"ev": "info", "robot": "buho", "v": 1, "fw": "0.1.0", "serial": "a1b2c3", "sim": false, "reset": "power", "yaw_min": -80.0, "yaw_max": 80.0, "pitch_min": -20.0, "pitch_max": 30.0, "eye_left": true, "eye_right": true}}
+{"says": "Accepted", "line": {"ev": "ack", "id": 7}}
+{"says": "Accepted, but the angle was moved to its limit", "line": {"ev": "ack", "id": 8, "limited": true}}
+{"says": "Refused", "line": {"ev": "error", "id": 9, "code": "bad_value", "about": "state"}}
+{"says": "Refused, a line that could not be read", "line": {"ev": "error", "code": "bad_json", "about": "line"}}
+{"says": "A pat that marked two sources as seen", "line": {"ev": "touch", "touch": "pat", "seen": 2}}
+{"says": "What it is doing", "line": {"ev": "report", "state": "needs_you", "source": "claude/1a2b3c4d", "waiting": 1, "asleep": false, "yaw": 0.0, "pitch": 14.0, "servos": false, "mute": true, "still": false, "quiet": false, "up_s": 125}}
+{"says": "A reading of the touch wire", "line": {"ev": "bench", "part": "touch", "value": 412}}

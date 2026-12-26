@@ -1,0 +1,16 @@
+{
+  "name": "buho",
+  "owner": {
+    "name": "Project Olivaw"
+  },
+  "metadata": {
+    "description": "The Claude Code plugin of the desk robot"
+  },
+  "plugins": [
+    {
+      "name": "buho",
+      "source": "./plugin",
+      "description": "Shows on a desk robot, or its simulator, when Claude Code works, needs an answer, is done or failed"
+    }
+  ]
+}

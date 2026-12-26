@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "line_max": 320,
+  "text_max": 5,
+  "states": ["idle", "working", "done", "message", "failed", "needs_you"],
+  "priorities": ["low", "normal", "high"],
+  "icons": ["mail", "chat", "bell", "check", "cross", "question", "gear", "clock", "cup", "code", "calendar", "heart", "bolt"],
+  "faces": ["happy", "curious", "affirmative", "negative", "alarmed", "thinking", "greeting", "boot", "shutdown", "low-battery", "dizzy", "focus", "chatter", "neutral", "sleepy", "sleep", "surprised", "angry", "love", "off"],
+  "moves": ["nod", "shake", "look_up", "happy", "sulk", "sleep", "wake", "peek", "glance", "startle", "scan", "giggle", "purr", "ask", "groove", "proud"],
+  "sounds": ["happy", "curious", "affirmative", "negative", "alarmed", "thinking", "greeting", "chatter"],
+  "touches": ["pat", "hold"],
+  "bench": ["centre", "yaw", "pitch", "eye_left", "eye_right", "touch", "buzzer", "end"]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "buho",
+  "version": "0.1.0",
+  "description": "A small desk robot, or its simulator, shows when Claude Code works, needs an answer, is done or failed",
+  "author": {
+    "name": "Project Olivaw"
+  },
+  "license": "MIT",
+  "keywords": [
+    "robot",
+    "notifications",
+    "hooks"
+  ]
+}

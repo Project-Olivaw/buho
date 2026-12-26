@@ -1,0 +1,13 @@
+[package]
+name = "buho-params"
+description = "The numbers of hardware/params.toml as constants, made at build time. no_std"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[build-dependencies]
+toml.workspace = true
+
+[lints]
+workspace = true

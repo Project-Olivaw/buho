@@ -1,0 +1,332 @@
+[
+ {
+  "id": "T1",
+  "title": "Three small pieces",
+  "tag": "`01-fit-test`, black PLA+",
+  "need": [
+   "1 x MG90S servo",
+   "1 x single-arm horn",
+   "1 x 623ZZ bearing",
+   "2 x M3 insert",
+   "1 x 0.96 inch display"
+  ],
+  "img": "t1",
+  "text": "Try the real parts: the servo in the rectangle, a servo screw in the small hole beside it, the horn in its long pocket, the bearing in the round seat, one insert from above and one from the side, a display in the frame, and the black window on its glass."
+ },
+ {
+  "id": "A1",
+  "title": "Shell",
+  "tag": "",
+  "need": [
+   "8 x M3 insert",
+   "1 x shell"
+  ],
+  "img": "a1",
+  "text": "Four in the roof, three in the columns from below, one in the front."
+ },
+ {
+  "id": "A2",
+  "title": "Turntable",
+  "tag": "",
+  "need": [
+   "4 x M3 insert",
+   "1 x turntable"
+  ],
+  "img": "a2",
+  "text": "Two in each cheek, from the side."
+ },
+ {
+  "id": "A3",
+  "title": "Skull",
+  "tag": "",
+  "need": [
+   "7 x M3 insert",
+   "1 x skull"
+  ],
+  "img": "a3",
+  "text": "Four in the plate that looks forward, one on top, one below, one in the round pivot. Push the pivot's insert **1 mm deeper** than flush: the plastic round it must touch the bearing, not the brass."
+ },
+ {
+  "id": "A4",
+  "title": "Bottom plate",
+  "tag": "",
+  "need": [
+   "2 x M3 insert",
+   "1 x bottom plate"
+  ],
+  "img": "a4",
+  "text": "One in each of the two low posts beside the board's place."
+ },
+ {
+  "id": "B1",
+  "title": "Yaw servo",
+  "tag": "shell upside down",
+  "need": [
+   "1 x MG90S servo",
+   "2 x servo screw"
+  ],
+  "img": "b1",
+  "text": "The shaft goes through the round hole in the middle. The tabs lie on the two posts, the lead points to the front. Two of its own screws hold it."
+ },
+ {
+  "id": "B2",
+  "title": "Slide ring and horn",
+  "tag": "",
+  "need": [
+   "1 x slide ring",
+   "1 x single-arm horn"
+  ],
+  "img": "b2",
+  "text": "The ring lies loose in its groove. Centre the servo **now**. Then press the horn on so that its arm points to the front, and fix it with the small screw. The teeth allow about 17 degrees from one to the next: take the nearest, the firmware's trim does the rest."
+ },
+ {
+  "id": "B3",
+  "title": "Turntable",
+  "tag": "",
+  "need": [
+   "1 x turntable"
+  ],
+  "img": "b3",
+  "text": "Set it on the horn: the pocket underneath has the horn's shape. The opening for the wires is at the back. A little dry PTFE or a wax candle on the ring makes it quieter."
+ },
+ {
+  "id": "B4",
+  "title": "Half rings",
+  "tag": "",
+  "need": [
+   "2 x half ring",
+   "4 x M3 x 10"
+  ],
+  "img": "b4",
+  "text": "Slide them in from both sides, over the edge of the turntable. Tighten the screws crosswise."
+ },
+ {
+  "id": "B5",
+  "title": "Wire grommet",
+  "tag": "TPU",
+  "need": [
+   "1 x wire grommet"
+  ],
+  "img": "b5",
+  "text": "Press it in from above, through the turntable and into the curved slot, until its collar lies flat. It protects the wires, and it is the last stop at 84 degrees to each side."
+ },
+ {
+  "id": "B6",
+  "title": "Breast plate",
+  "tag": "",
+  "need": [
+   "1 x breast plate",
+   "1 x M3 x 8",
+   "1 x filament pin"
+  ],
+  "img": "b6",
+  "text": "A short piece of filament in the small hole keeps it straight, the screw holds it."
+ },
+ {
+  "id": "C1",
+  "title": "Pitch servo",
+  "tag": "",
+  "need": [
+   "1 x MG90S servo",
+   "2 x servo screw",
+   "1 x skull"
+  ],
+  "img": "c1",
+  "text": "From the robot's left, lead first. The shaft is at the end near the face. Two of the servo's own screws."
+ },
+ {
+  "id": "C2",
+  "title": "Its horn",
+  "tag": "",
+  "need": [
+   "1 x single-arm horn"
+  ],
+  "img": "c2",
+  "text": "Centre the servo with `buho bench centre`. Then press the horn on so that its arm points **straight down** while the skull's flat plate stands upright, and fix it with the small screw."
+ },
+ {
+  "id": "C3",
+  "title": "Displays",
+  "tag": "",
+  "need": [
+   "2 x 0.96 inch display",
+   "1 x eye frame"
+  ],
+  "img": "c3",
+  "text": "Glass to the front, pins at the top, their plugs through the slots at the back. Mark the plugs left and right, seen from the robot. If a display is loose, put a strip of paper tape behind its corners."
+ },
+ {
+  "id": "C4",
+  "title": "Iris plate, beak, mask",
+  "tag": "",
+  "need": [
+   "1 x iris plate",
+   "1 x beak",
+   "1 x mask"
+  ],
+  "img": "c4",
+  "text": "Push the beak through the mask from behind. Then stack: eye frame, iris plate, mask. The beak's rim is caught between the two."
+ },
+ {
+  "id": "C5",
+  "title": "Ear tufts",
+  "tag": "x 2",
+  "need": [
+   "2 x brow and tuft",
+   "4 x filament pin"
+  ],
+  "img": "c5",
+  "text": "Two pieces of filament, 5 mm long, and a drop of glue join each black tuft to the back of its brow."
+ },
+ {
+  "id": "C6",
+  "title": "Close the face",
+  "tag": "",
+  "need": [
+   "2 x brow and tuft",
+   "4 x M3 x 16"
+  ],
+  "img": "c6",
+  "text": "The two upper screws go through the brows, the two lower ones through the mask. Tighten them a little at a time, crosswise, and stop when the gap is closed: they press on glass."
+ },
+ {
+  "id": "C7",
+  "title": "Jaw",
+  "tag": "",
+  "need": [
+   "1 x jaw",
+   "1 x M3 x 8"
+  ],
+  "img": "c7",
+  "text": "First pull all wires of the head through the opening at the back: two display cables, the servo lead and the touch wire. Then the jaw goes on from below with one screw."
+ },
+ {
+  "id": "C8",
+  "title": "Balance",
+  "tag": "",
+  "need": [
+   "1 x crown",
+   "1 x coins"
+  ],
+  "img": "c8",
+  "text": "Slide two coins into the pocket behind the crown's rear wall and lay the crown on the head. Now hold the head between two fingers, one on the horn's hub, one on the pivot, and let the wires hang loose."
+ },
+ {
+  "id": "D1",
+  "title": "Bearing",
+  "tag": "",
+  "need": [
+   "1 x 623ZZ bearing",
+   "1 x right arm"
+  ],
+  "img": "d1",
+  "text": "Press it into the round seat of the right arm with your thumb, flush. Push on the outer ring only."
+ },
+ {
+  "id": "D2",
+  "title": "Left arm",
+  "tag": "",
+  "need": [
+   "1 x left arm",
+   "2 x M3 x 16"
+  ],
+  "img": "d2",
+  "text": "The arm with the long pocket goes on the robot's left. Two screws, not tight yet."
+ },
+ {
+  "id": "D3",
+  "title": "Head",
+  "tag": "",
+  "need": [],
+  "img": "d3",
+  "text": "Push the head sideways onto the left arm: the horn goes into the pocket."
+ },
+ {
+  "id": "D4",
+  "title": "Right arm",
+  "tag": "",
+  "need": [
+   "1 x right arm",
+   "2 x M3 x 16",
+   "1 x M3 x 10"
+  ],
+  "img": "d4",
+  "text": "The bearing goes over the pivot. Tighten the four arm screws, then the short pivot screw through the hole in the arm."
+ },
+ {
+  "id": "D5",
+  "title": "Ears",
+  "tag": "x 2",
+  "need": [
+   "2 x ear, disc and cap"
+  ],
+  "img": "d5",
+  "text": "The cap's stem goes through the disc into the arm. Press; a drop of glue only if it is loose, because the pivot screw is behind it."
+ },
+ {
+  "id": "E1",
+  "title": "The loop",
+  "tag": "",
+  "need": [],
+  "img": "e1",
+  "text": "Bring the ten wires down through the grommet, the plugs one after the other. Leave a **loose loop** behind the neck. Turn the head by hand to both ends and tilt it up and down: the wires must bend, never pull. Hold them together with a soft sleeve or two loose turns of tape."
+ },
+ {
+  "id": "E2",
+  "title": "Board and capacitor",
+  "tag": "",
+  "need": [
+   "1 x Lolin S2 Mini",
+   "1 x board clamp",
+   "2 x M3 x 8",
+   "1 x 1000 uF capacitor"
+  ],
+  "img": "e2",
+  "text": "The board lies in its tray with the USB-C socket to the back, labels down. The bar touches only its edges. The capacitor stands in the slotted cup."
+ },
+ {
+  "id": "E3",
+  "title": "Ballast",
+  "tag": "",
+  "need": [
+   "1 x coins"
+  ],
+  "img": "e3",
+  "text": "Fill both wells with coins up to about 24.5 mm wide, or spare M3 nuts, the same weight on both sides: about 50 g each. Close them with a ball of paper so that nothing rattles, and with tape so that no metal can reach the board."
+ },
+ {
+  "id": "E4",
+  "title": "Toes",
+  "tag": "base upside down",
+  "need": [
+   "5 x toe"
+  ],
+  "img": "e4",
+  "text": "Each one slides into its notch, the flat flange inside. The bottom plate will hold them."
+ },
+ {
+  "id": "E5",
+  "title": "Close the base",
+  "tag": "",
+  "need": [
+   "1 x bottom plate",
+   "1 x foot ring",
+   "3 x M3 x 10"
+  ],
+  "img": "e5",
+  "text": "Lay the wires so that none is under an edge or a column. Bottom plate, then the soft ring, then three screws. Their heads sink into the ring."
+ },
+ {
+  "id": "E6",
+  "title": "Crown",
+  "tag": "",
+  "need": [
+   "1 x crown",
+   "3 x feather plates",
+   "1 x M3 x 10",
+   "5 x filament pin"
+  ],
+  "img": "e6",
+  "text": "Stick the touch foil inside the top. Pin and glue the two black feather plates. The orange one goes under the screw, with one pin and no glue: this screw holds the whole crown and opens the head again."
+ }
+]

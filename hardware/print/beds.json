@@ -1,0 +1,225 @@
+[
+ {
+  "file": "black-pla/01-fit-test.3mf",
+  "step": "1 fit test",
+  "spool": "black PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "test_servo_horn_insert",
+   "test_display_pocket",
+   "test_display_window"
+  ],
+  "ok": true,
+  "grams": 11.8,
+  "hours": 0.74,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/02-mechanics.3mf",
+  "step": "2 mechanics",
+  "spool": "black PLA+",
+  "use": "fit",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "skull",
+   "arm_left",
+   "arm_right"
+  ],
+  "ok": true,
+  "grams": 30.6,
+  "hours": 2.01,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/03-mechanics.3mf",
+  "step": "2 mechanics",
+  "spool": "black PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "bottom_plate",
+   "iris",
+   "board_clamp"
+  ],
+  "ok": true,
+  "grams": 27.7,
+  "hours": 1.01,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-pla/04-mechanics.3mf",
+  "step": "2 mechanics",
+  "spool": "black PLA+",
+  "use": "strong",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "turntable"
+  ],
+  "ok": true,
+  "grams": 15.3,
+  "hours": 0.69,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "black-tpu-95a/05-grip.3mf",
+  "step": "3 grip",
+  "spool": "black TPU 95A",
+  "use": "flex",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "foot_ring",
+   "grommet"
+  ],
+  "ok": true,
+  "grams": 5.9,
+  "hours": 0.65,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "white-pla/06-white-shell.3mf",
+  "step": "4 white shell",
+  "spool": "white PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "shell",
+   "slide_ring",
+   "eye_frame",
+   "mask",
+   "crown",
+   "jaw",
+   "ear_disc 1",
+   "ear_disc 2"
+  ],
+  "ok": true,
+  "grams": 71.6,
+  "hours": 3.02,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/07-orange.3mf",
+  "step": "5 orange",
+  "spool": "orange PLA+",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "feather_2",
+   "ear_cap 1",
+   "ear_cap 2"
+  ],
+  "ok": true,
+  "grams": 0.9,
+  "hours": 0.13,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/08-orange.3mf",
+  "step": "5 orange",
+  "spool": "orange PLA+",
+  "use": "show",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "retainer 1",
+   "retainer 2",
+   "brow_left",
+   "brow_right"
+  ],
+  "ok": true,
+  "grams": 13.6,
+  "hours": 0.56,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "orange-pla/09-orange-with-black-tips-pause-for-black.3mf",
+  "step": "6 orange with black tips",
+  "spool": "orange PLA+",
+  "use": "show",
+  "swap_mm": 2.0,
+  "swap_to": "black",
+  "parts": [
+   "breast",
+   "name_plate"
+  ],
+  "ok": true,
+  "grams": 1.5,
+  "hours": 0.09,
+  "warnings": [],
+  "pause": [
+   2.2
+  ]
+ },
+ {
+  "file": "orange-pla/10-orange-with-black-tips-pause-for-black.3mf",
+  "step": "6 orange with black tips",
+  "spool": "orange PLA+",
+  "use": "show",
+  "swap_mm": 8.0,
+  "swap_to": "black",
+  "parts": [
+   "toe 1",
+   "toe 2",
+   "toe 3",
+   "toe 4",
+   "toe 5"
+  ],
+  "ok": true,
+  "grams": 3.2,
+  "hours": 0.22,
+  "warnings": [],
+  "pause": [
+   8.2
+  ]
+ },
+ {
+  "file": "black-pla/11-small-black.3mf",
+  "step": "7 small black",
+  "spool": "black PLA+",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "tuft_left",
+   "tuft_right",
+   "feather_1",
+   "feather_3"
+  ],
+  "ok": true,
+  "grams": 2.5,
+  "hours": 0.32,
+  "warnings": [],
+  "pause": []
+ },
+ {
+  "file": "yellow-matte-pla/12-yellow.3mf",
+  "step": "8 yellow",
+  "spool": "yellow Matte PLA",
+  "use": "fine",
+  "swap_mm": 0,
+  "swap_to": "",
+  "parts": [
+   "beak"
+  ],
+  "ok": true,
+  "grams": 0.8,
+  "hours": 0.18,
+  "warnings": [],
+  "pause": []
+ }
+]
