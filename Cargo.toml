@@ -13,7 +13,7 @@ exclude = ["firmware"]
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.88"
-license = "MIT"
+license = "CERN-OHL-P-2.0"
 
 [workspace.dependencies]
 buho-params = { path = "crates/buho-params" }

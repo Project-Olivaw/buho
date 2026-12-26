@@ -62,9 +62,18 @@ Programs send that something happened and how many, never the content.
 
 `scripts/verify.sh` checks everything, `--quick` without the firmware.
 
-## Licence
+## Licence and credit
 
-[MIT](LICENSE): code, model and print files.
+You may build it, change it, share it and sell it, under the [CERN Open Hardware Licence v2, permissive](LICENSE). In short, the licence itself decides:
+
+- **Keep the credit.** The [`NOTICE`](NOTICE) stays with copies and with changed versions, and you add a line that says what you changed and when.
+- **Products too.** Whoever gets a product made from this must be able to find that notice: on the product's page, in its manual or on the box.
+
+The line to copy:
+
+> Based on B.U.H.O. by Juan Manuel Young Hoyos, Project Olivaw: https://github.com/Project-Olivaw/buho
+
+If you post a video or a remix, please put the line where people see it.
 
 ## Author
 

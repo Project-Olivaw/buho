@@ -4,7 +4,7 @@ description = "Firmware of the desk robot for the Lolin S2 Mini (ESP32-S2): a th
 version = "0.1.0"
 edition = "2024"
 rust-version = "1.95"
-license = "MIT"
+license = "CERN-OHL-P-2.0"
 publish = false
 
 [workspace]
