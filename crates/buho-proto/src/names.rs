@@ -84,6 +84,8 @@ words! {
         Heart = "heart",
         /// A lightning bolt.
         Bolt = "bolt",
+        /// Two notes: music.
+        Note = "note",
     }
 }
 

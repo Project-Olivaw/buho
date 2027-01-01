@@ -148,7 +148,7 @@ impl Buho {
         animator.cue(0, eyes_core::Cue { expression: eyes_core::Expression::Boot, seed });
         Self {
             id,
-            eyes_there: (true, true),
+            eyes_there: (true, !crate::ONE_DISPLAY),
             trims,
             trims_to_save: false,
             board: Board::default(),
@@ -183,7 +183,7 @@ impl Buho {
 
     /// Which displays answer, for `info`.
     pub const fn set_eyes_there(&mut self, left: bool, right: bool) {
-        self.eyes_there = (left, right);
+        self.eyes_there = (left, right && !crate::ONE_DISPLAY);
     }
 
     /// The next message for the computer.

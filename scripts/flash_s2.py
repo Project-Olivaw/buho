@@ -4,6 +4,7 @@ The ESP32-S2 has no USB chip of its own beside it: what the computer sees depend
 
     303a:3001, serial number buho-...   our firmware: a "1200 baud touch" restarts it into the loader
     303a:3001, another serial number     another robot: never touched
+                                         (the name is the one of the body the firmware is built for, docs/software/bodies.md)
     303a:0002                            the loader in the chip's ROM: ready, but it does not say which robot it is
     nothing                              cable without data wires, or a new board: the buttons have to help once
 
@@ -17,6 +18,9 @@ What the first boards of the other robots taught (see lazaro/scripts/flash_s2.py
 """
 
 import json
+import os
+import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -24,7 +28,17 @@ import time
 import serial
 from serial.tools import list_ports
 
-ROM, OURS = (0x303A, 0x0002), "buho-"
+
+
+def name():
+    """The robot's name, from the numbers of the body the firmware is built for."""
+    root = pathlib.Path(__file__).resolve().parents[1]
+    text = (root / os.environ.get("BUHO_BODY", "") / "hardware/params.toml").read_text()
+    found = re.search(r'^\[robot\].*?^name\s*=\s*"([a-z0-9]+)"', text, re.M | re.S)
+    return found[1] if found else sys.exit("hardware/params.toml has no [robot] name")
+
+
+ROM, OURS = (0x303A, 0x0002), name() + "-"
 BUTTONS = """
     Hold the button 0, press RST once, let go of 0.
     Nothing appears? Use a cable that carries data, and a port on the computer itself."""

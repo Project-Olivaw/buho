@@ -7,7 +7,7 @@ use voice_core::{Mood, Telemetry};
 
 use super::{Buho, OnShow, Playing};
 use crate::board::Standing;
-use crate::card::{Card, number};
+use crate::card::{self, number};
 use crate::{Ms, mood, moves};
 
 /// How long a picture stays before the eyes come back.
@@ -43,12 +43,8 @@ impl Buho {
         let mut face_at = now;
         if look.card_always || r.icon.is_some() || r.count.is_some() {
             face_at = now + CARD_MS;
-            let icon = Card::Icon(r.icon.unwrap_or(look.icon));
-            self.show = Some(OnShow {
-                cards: [r.count.map(|n| Card::Text(number(n))), Some(icon)],
-                drawing: false,
-                until: face_at,
-            });
+            let cards = card::place(Some(r.icon.unwrap_or(look.icon)), r.count.map(number));
+            self.show = Some(OnShow { cards, drawing: false, until: face_at });
         }
         self.face_next = Some((face_at, look.face));
         let mut until = face_at + Ms::from(look.face.duration_ms());

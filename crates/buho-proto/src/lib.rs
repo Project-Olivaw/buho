@@ -25,6 +25,10 @@ pub use source::{SOURCE_MAX, Source, is_source_text};
 pub const VERSION: u8 = 1;
 /// What the robot calls itself in [`Info::robot`]. A program must check it: other robots use the same kind of USB port.
 pub const ROBOT: &str = "buho";
+
+/// Every desk robot that speaks this protocol, by the name at the start of its USB serial number and in `info`.
+/// They share the mind, the firmware and this program; what differs is the body, see `crates/buho-params`.
+pub const ROBOTS: [&str; 2] = [ROBOT, "vigia"];
 /// Longest line in bytes, without the line end. A longer one is dropped whole.
 pub const LINE_MAX: usize = 320;
 /// Longest text on the displays.

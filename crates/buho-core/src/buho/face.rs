@@ -78,6 +78,9 @@ impl Buho {
     /// The picture for one display, after [`Buho::frame`].
     pub fn picture(&self, eye: Eye) -> Picture {
         let side = Self::side(eye);
+        if crate::ONE_DISPLAY && side == 1 {
+            return Picture::Dark; // the one display is the left one
+        }
         if let Some(b) = &self.bench {
             return b.card(eye, self.touch_raw).map_or(Picture::Dark, Picture::Card);
         }
@@ -88,6 +91,9 @@ impl Buho {
             if let Some(card) = &show.cards[side] {
                 return Picture::Card(card.clone());
             }
+        }
+        if crate::ONE_DISPLAY {
+            return Picture::Eye(Scene::new(&self.face, &Layout::SINGLE, 0));
         }
         // Display 0 of a pair is the one on the viewer's left: the robot's right eye.
         Picture::Eye(Scene::new(&self.face, &Layout::PAIR, 1 - side))

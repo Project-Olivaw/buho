@@ -2,7 +2,7 @@
 
 STATES = ("idle", "working", "done", "message", "failed", "needs_you")
 PRIORITIES = ("low", "normal", "high")
-ICONS = ("mail", "chat", "bell", "check", "cross", "question", "gear", "clock", "cup", "code", "calendar", "heart", "bolt")
+ICONS = ("mail", "chat", "bell", "check", "cross", "question", "gear", "clock", "cup", "code", "calendar", "heart", "bolt", "note")
 FACES = (
     "happy", "curious", "affirmative", "negative", "alarmed", "thinking", "greeting", "boot", "shutdown", "low-battery", "dizzy",
     "focus", "chatter", "neutral", "sleepy", "sleep", "surprised", "angry", "love", "off",

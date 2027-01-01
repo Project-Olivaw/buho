@@ -2,7 +2,7 @@
 
 export const STATES = ["idle", "working", "done", "message", "failed", "needs_you"] as const;
 export const PRIORITIES = ["low", "normal", "high"] as const;
-export const ICONS = ["mail", "chat", "bell", "check", "cross", "question", "gear", "clock", "cup", "code", "calendar", "heart", "bolt"] as const;
+export const ICONS = ["mail", "chat", "bell", "check", "cross", "question", "gear", "clock", "cup", "code", "calendar", "heart", "bolt", "note"] as const;
 export const MOVES = [
   "nod", "shake", "look_up", "happy", "sulk", "sleep", "wake", "peek", "glance", "startle", "scan", "giggle", "purr", "ask", "groove", "proud",
 ] as const;

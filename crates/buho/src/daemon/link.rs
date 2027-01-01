@@ -6,15 +6,11 @@ use std::thread::sleep;
 use std::time::{Duration, Instant};
 
 use anyhow::{Context as _, Result, bail};
-use buho_proto::{Event, LINE_MAX, ROBOT, VERSION, decode_event};
+use buho_proto::{Event, LINE_MAX, ROBOTS, VERSION, decode_event};
 use serialport::{SerialPortInfo, SerialPortType};
 use tokio::sync::mpsc;
 
 use super::hub::{Hub, Line};
-
-/// The start of the USB serial number, set by the firmware. Other robots on this computer use the same vendor and product number, so the number
-/// alone is not enough, and a port that does not carry this name is never opened: opening can restart a foreign board.
-pub const USB_SERIAL_PREFIX: &str = "buho-";
 
 /// Collects bytes to lines. A line that is too long is dropped whole.
 #[derive(Default)]
@@ -71,8 +67,14 @@ fn find(wanted: Option<&str>) -> Option<String> {
 fn is_ours(port: &SerialPortInfo) -> bool {
     // On the Mac each device is there twice. `tty` waits for a modem, `cu` does not.
     let SerialPortType::UsbPort(usb) = &port.port_type else { return false };
-    !port.port_name.starts_with("/dev/tty.")
-        && usb.serial_number.as_deref().is_some_and(|s| s.starts_with(USB_SERIAL_PREFIX))
+    !port.port_name.starts_with("/dev/tty.") && usb.serial_number.as_deref().is_some_and(is_a_desk_robot)
+}
+
+/// The USB serial number, set by the firmware, begins with the name of one of the desk robots and a dash. Other robots on this computer use
+/// the same vendor and product number, so the number alone is not enough, and a port that does not carry such a name is never opened:
+/// opening can restart a foreign board.
+fn is_a_desk_robot(serial: &str) -> bool {
+    ROBOTS.iter().any(|robot| serial.strip_prefix(robot).is_some_and(|rest| rest.starts_with('-')))
 }
 
 fn talk(hub: &Arc<Hub>, name: &str) -> Result<()> {
@@ -111,7 +113,7 @@ fn converse(hub: &Arc<Hub>, port: &mut (impl Read + Write)) -> Result<()> {
         let mut wrong = None;
         lines.feed(&buf[..n], |line| match decode_event(line) {
             Ok(Event::Info(info)) => {
-                if info.robot != ROBOT {
+                if !ROBOTS.contains(&info.robot.as_str()) {
                     wrong = Some(format!("this is `{}`, not our robot", info.robot));
                 } else if info.v != VERSION {
                     wrong =
@@ -153,6 +155,8 @@ mod tests {
     #[test]
     fn other_robots_are_left_alone() {
         assert!(is_ours(&port("/dev/cu.usbmodem1", "buho-a1b2c3")));
+        assert!(is_ours(&port("/dev/cu.usbmodem1", "vigia-a1b2c3")));
+        assert!(!is_ours(&port("/dev/cu.usbmodem1", "buhonero-a1b2c3")));
         assert!(!is_ours(&port("/dev/tty.usbmodem1", "buho-a1b2c3")));
         assert!(!is_ours(&port("/dev/cu.usbmodem2", "lazaro-a1b2c3")));
         assert!(!is_ours(&SerialPortInfo { port_name: "/dev/cu.x".into(), port_type: SerialPortType::Unknown }));

@@ -137,12 +137,18 @@ async function start() {
   const [w, h] = scene.lit;
   // The first row of a picture is on top, its first column on the left of the person who looks at the robot.
   const display = (side) => renderer.mesh(quad([scene.glass_x, side * scene.eye_spacing / 2 - w / 2, scene.eye_z + h / 2], [0, w, 0], [0, 0, -h]));
-  const displays = [display(1), display(-1)];
+  // A body with one display has it in the middle, and it gets the left picture.
+  const one = scene.displays === 1;
+  const displays = one ? [display(0)] : [display(1), display(-1)];
+  if (one) {
+    $("right").parentElement.hidden = true;
+    $("left").nextElementSibling.textContent = "its face";
+  }
   let pose = [0, 0], light = 1;
-  // Where the person sits.
-  const orbit = { turn: flags.includes("shot") ? -18 : -24, up: 9 };
+  // Where the person sits. How far away and how high it looks are the body's own numbers; a picture for the README is taken from nearer.
+  const orbit = { turn: flags.includes("shot") ? -18 : -24, up: 9 }, reach = scene.view[0] * (flags.includes("shot") ? 6 / 7 : 1);
   const draw = () => {
-    const [a, e, far] = [orbit.turn * Math.PI / 180, orbit.up * Math.PI / 180, flags.includes("shot") ? 300 : 350], at = [0, 0, scene.axis_z - 14];
+    const [a, e, far] = [orbit.turn * Math.PI / 180, orbit.up * Math.PI / 180, reach], at = [0, 0, scene.view[1]];
     const eye = [far * Math.cos(e) * Math.cos(a), far * Math.cos(e) * Math.sin(a), at[2] + far * Math.sin(e)];
     const neck = m4.mul(m4.move(0, 0, scene.axis_z), m4.yaw(pose[0])), head = m4.mul(neck, m4.pitch(pose[1]));
     renderer.draw(eye, at, [[mesh.base, m4.move(0, 0, 0)], [mesh.neck, neck], [mesh.head, head]], displays.map((d, i) => [d, head, i, light]));
@@ -152,7 +158,7 @@ async function start() {
     const view = new DataView(data), bytes = new Uint8Array(data);
     pose = [view.getFloat32(4, true), view.getFloat32(8, true)];
     light = 0.45 + 0.55 * Math.sqrt(bytes[2] / 255);
-    ["left", "right"].forEach((side, i) => {
+    (one ? ["left"] : ["left", "right"]).forEach((side, i) => {
       const lit = dots(bytes.subarray(12 + i * 1024, 12 + (i + 1) * 1024));
       renderer.picture(i, lit);
       flatPicture($(side), lit);

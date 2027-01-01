@@ -36,6 +36,7 @@ Click its head to pat it: that means "seen".
 | Claude Code: works, asks, is done | [`integrations/claude-code`](integrations/claude-code/README.md) |
 | Outlook, Teams, Slack or any Mac app with a number on its icon | [`integrations/badges.py`](integrations/README.md). Reads the number, never a message |
 | A build, a test, any command | `buho run -- <command>` |
+| A new song in Apple Music or Spotify | [`integrations/music.py`](integrations/README.md). Asks whether it plays, never what |
 | GitHub Actions, a file that changes, a pomodoro timer | [`integrations/`](integrations/README.md) |
 | Your own idea | One line in a shell, or the SDK for [TypeScript](sdk/typescript/README.md) or [Python](sdk/python/README.md). Start from [`template.py`](integrations/template.py) |
 
@@ -58,6 +59,7 @@ Programs send that something happened and how many, never the content.
 | [`hardware/params.toml`](hardware/params.toml) | Every number, one source of truth |
 | [`hardware/cad/`](hardware/cad) | The model in CadQuery, and the [check report](hardware/cad/CHECK_REPORT.md) |
 | `crates/`, `firmware/` | Behaviour, protocol, daemon, simulator; the ESP32-S2 firmware |
+| [`docs/software/bodies.md`](docs/software/bodies.md) | The same software for another robot: a smaller one with one display and one servo exists |
 | `sdk/`, `integrations/` | For your programs |
 
 `scripts/verify.sh` checks everything, `--quick` without the firmware.

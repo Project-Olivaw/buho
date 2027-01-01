@@ -5,12 +5,12 @@ cargo run --release -p buho -- sim
 ```
 
 `buho sim` is the daemon with a simulated robot. The behaviour is not imitated: it is `buho-core`, the same code as in the firmware, with the same limits for speed and angle.
-The page shows the pose and the two pictures that the displays would get, pixel by pixel. It works offline; everything is inside the program.
+The page shows the pose and the pictures that the displays would get, pixel by pixel: two, or one for a [body](../docs/software/bodies.md) with one display. It works offline; everything is inside the program.
 
 What it does not show: weight, the play of the gears, current, how bright an OLED is. The joints follow perfectly.
 
 - `web/` is the page, without a framework or a build step. `gl.js` draws, `body.js` has a simple body of its own for the case that `assets/` is empty.
-- `assets/base.stl`, `neck.stl`, `head.stl` come from `hardware/cad/build.py`, in millimetres, each in the frame of its joint (see "Frames" in [`docs/spec.md`](../docs/spec.md)).
+- `assets/base.stl`, `neck.stl`, `head.stl` (of the body the program was built for) come from `hardware/cad/build.py`, in millimetres, each in the frame of its joint (see "Frames" in [`docs/spec.md`](../docs/spec.md)).
 - Where the glass is comes from `[sim]` in `hardware/params.toml`. `scripts/verify.sh` compares it with the CAD.
 
 **Colours.** An STL has none, but a binary STL has two spare bytes per triangle. If bit 15 is set, the page reads them as red, green and blue with 5 bits each, from high to low.

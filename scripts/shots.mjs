@@ -3,13 +3,18 @@
 //   node scripts/shots.mjs            all of it, into docs/software/img/
 //   node scripts/shots.mjs --page     only one picture of the whole page
 //
+// For another body (docs/software/bodies.md): build for it, then run this with the same BUHO_BODY. The pictures go into that body's
+// docs/software/img/, and the animation has the robot's name.
+//
 // Needs Google Chrome and ffmpeg. Starts its own simulator on its own port with its own folder, and stops both at the end.
 import { spawn, execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
-const root = new URL("..", import.meta.url).pathname, out = join(root, "docs/software/img");
+const root = new URL("..", import.meta.url).pathname, body = resolve(root, process.env.BUHO_BODY || ".");
+const out = join(body, "docs/software/img");
+const robot = /^\[robot\][^[]*?^name\s*=\s*"([a-z]+)"/ms.exec(readFileSync(join(body, "hardware/params.toml"), "utf8"))?.[1] ?? "buho";
 const work = mkdtempSync(join(tmpdir(), "buho-shots-")), port = 47_391, debug = 47_392;
 const env = { ...process.env, BUHO_HOME: join(work, "home"), BUHO_PORT: String(port) };
 const buho = join(root, "target/debug/buho");
@@ -102,7 +107,7 @@ try {
     const list = frames.map(([f, t], i) => `file '${f}'\nduration ${(((frames[i + 1]?.[1] ?? t + 80) - t) / 1000).toFixed(3)}`).join("\n");
     writeFileSync(join(work, "list.txt"), list);
     ff("-f", "concat", "-safe", "0", "-i", join(work, "list.txt"), "-vf",
-      "fps=14,crop=600:600:4:0,scale=420:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4", join(out, "buho.gif"));
+      "fps=14,crop=600:600:4:0,scale=420:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4", join(out, `${robot}.gif`));
     console.log(`${frames.length} frames; errors on the page:`, b.errors);
   }
 } finally {

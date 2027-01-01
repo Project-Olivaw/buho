@@ -4,7 +4,7 @@
   "text_max": 5,
   "states": ["idle", "working", "done", "message", "failed", "needs_you"],
   "priorities": ["low", "normal", "high"],
-  "icons": ["mail", "chat", "bell", "check", "cross", "question", "gear", "clock", "cup", "code", "calendar", "heart", "bolt"],
+  "icons": ["mail", "chat", "bell", "check", "cross", "question", "gear", "clock", "cup", "code", "calendar", "heart", "bolt", "note"],
   "faces": ["happy", "curious", "affirmative", "negative", "alarmed", "thinking", "greeting", "boot", "shutdown", "low-battery", "dizzy", "focus", "chatter", "neutral", "sleepy", "sleep", "surprised", "angry", "love", "off"],
   "moves": ["nod", "shake", "look_up", "happy", "sulk", "sleep", "wake", "peek", "glance", "startle", "scan", "giggle", "purr", "ask", "groove", "proud"],
   "sounds": ["happy", "curious", "affirmative", "negative", "alarmed", "thinking", "greeting", "chatter"],

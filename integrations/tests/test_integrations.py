@@ -20,6 +20,17 @@ label = pathlib.Path(__file__).with_name("label").read_text()
 if sys.argv[1:3] == ["info", "-long"] and sys.argv[3] == "com.microsoft.Outlook":
     print('"CFBundleName"="Microsoft Outlook"\\n"StatusLabel"=' + ('{ "label"="' + label + '" }' if label else '[ NULL ] '))
 """
+PLAYER = """
+import pathlib, sys
+here = pathlib.Path(__file__)
+if here.name == "lsappinfo":
+    print('"Spotify" ASN:0x0-0x1c01c: bundleID="com.spotify.client"')
+elif "player state" in sys.argv[2]:
+    print(here.with_name("song").read_text())
+else:
+    with here.with_name("orders").open("a") as orders:
+        orders.write(sys.argv[2] + "\\n")
+"""
 
 
 class Integrations(Desk):
@@ -61,6 +72,27 @@ class Integrations(Desk):
         self.assertEqual(self.ask("status")["report"]["state"], "idle", "what was there before is no news")
         label.write_text("5")
         self.shows("message", "badge/outlook")
+
+    @unittest.skipUnless(__import__("sys").platform == "darwin", "a Mac program")
+    def test_music(self) -> None:
+        for name in ("lsappinfo", "osascript"):
+            self.tool(name, PLAYER)
+        song, orders = self.home / "bin/song", self.home / "bin/orders"
+        song.write_text("playing|spotify:track:1")
+        self.integration("music.py", "--every", "0.2", "--pat", "next")
+        self.wait("a still head", lambda s: not s["report"]["servos"])
+        time.sleep(1)
+        self.assertFalse(self.ask("status")["report"]["servos"], "what plays already is no news")
+        song.write_text("playing|spotify:track:2")
+        self.wait("a groove for the new song", lambda s: s["report"]["servos"])
+        self.pat()
+        self.wait("the next song", lambda _: orders.exists())
+        self.assertEqual(orders.read_text(), 'tell application id "com.spotify.client" to next track\n')
+        self.ask("do", {"do": "state", "state": "needs_you", "source": "claude/a"})
+        self.shows("needs_you", "claude/a")
+        self.pat()
+        time.sleep(1)
+        self.assertEqual(orders.read_text().count("next track"), 1, "a pat that answers a question is not for the music")
 
     def test_pomodoro(self) -> None:
         run = self.integration("pomodoro.py", "--work", "0.02", "--rest", "0.02", "--rounds", "1", stdin=subprocess.PIPE)

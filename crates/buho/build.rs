@@ -1,13 +1,21 @@
 //! Puts the files of `sim/` into the program: the page, and the meshes in `sim/assets/` when they are there.
+//!
+//! The meshes are the ones of the body this build is for, see `crates/buho-params`: with `BUHO_BODY` they come from
+//! that folder's `sim/assets/`.
 
 use std::fmt::Write as _;
 use std::path::Path;
 
 fn main() {
     let root = std::env::var("CARGO_MANIFEST_DIR").unwrap_or_default();
-    let sim = Path::new(&root).join("../../sim");
+    let repository = Path::new(&root).join("../..");
+    println!("cargo:rerun-if-env-changed=BUHO_BODY");
+    let body = match std::env::var("BUHO_BODY") {
+        Ok(folder) if !folder.is_empty() => repository.join(folder),
+        _ => repository.clone(),
+    };
     let mut out = String::from("/// Name in the address, content.\nconst FILES: &[(&str, &[u8])] = &[\n");
-    for (dir, prefix) in [(sim.join("web"), ""), (sim.join("assets"), "assets/")] {
+    for (dir, prefix) in [(repository.join("sim/web"), ""), (body.join("sim/assets"), "assets/")] {
         println!("cargo:rerun-if-changed={}", dir.display());
         let mut names: Vec<_> = std::fs::read_dir(&dir).into_iter().flatten().flatten().map(|e| e.path()).collect();
         names.sort();

@@ -145,8 +145,10 @@ mod tests {
 
     #[test]
     fn arrives_without_a_jump_and_lets_go() {
+        // What this body can reach of it: one without a yaw joint stays at zero there.
+        let goal = limit([60.0, 20.0]).0;
         let m = run(3000, |_| [60.0, 20.0]);
-        assert_eq!(m.at(), [60.0, 20.0]);
+        assert_eq!(m.at(), goal);
         assert!(m.still() && !m.on());
     }
 
@@ -171,6 +173,9 @@ mod tests {
 
     #[test]
     fn the_second_servo_starts_later() {
+        if crate::NO_YAW {
+            return; // a body with one servo has no second one to hold back
+        }
         let mut m = Motion::new([0.0, 0.0]);
         assert!(matches!(m.step(1000, [30.0, 20.0], 1.0, false), [Some(_), None]));
         let both = (1..20).find(|i| m.step(1000 + i * PERIOD, [30.0, 20.0], 1.0, false)[1].is_some()).unwrap_or(99);

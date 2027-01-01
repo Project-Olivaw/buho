@@ -1,6 +1,9 @@
 # The only place with numbers. Units are in the names. Tags: [design] our choice, [measure] typical value to check on the real part,
 # [owned] used and proven in another Olivaw robot. Who may change what: docs/spec.md, "The two halves".
 
+[robot]                         # Lead
+name = "buho"                   # [design] in `info` and at the start of the USB serial number. Small letters
+
 [size]                          # Body
 footprint_max_mm = 95.0         # [design] fits beside a keyboard
 height_max_mm = 150.0           # [design]
@@ -84,6 +87,8 @@ glass_x_mm = 16.05              # [design] front of the glass, head frame
 eye_z_mm = 0.4                  # [design] middle of the lit area, head frame
 lit_width_mm = 21.74            # [measure] lit area of a 0.96 inch display
 lit_height_mm = 10.86           # [measure]
+view_reach_mm = 350.0           # [design] how far the page's camera stands from the robot
+view_aim_z_mm = 70.5            # [design] the height over the desk that it looks at
 
 [servo]
 model = "MG90S"

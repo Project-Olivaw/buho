@@ -7,6 +7,9 @@ use buho_core::{Buho, Identity, Ms, PARKED, Picture, Trims};
 use buho_params as p;
 use buho_proto::{Event, Eye, State};
 
+/// The display a person reads first: the robot's right one of a pair, or the only one.
+const FIRST: Eye = if buho_core::ONE_DISPLAY { Eye::Left } else { Eye::Right };
+
 struct Desk {
     buho: Buho,
     now: Ms,
@@ -231,7 +234,7 @@ fn quiet_hours_are_dark_still_and_silent() {
     assert!(d.buho.is_asleep());
     d.say(r#"{"do":"state","state":"needs_you","source":"claude/a"}"#);
     d.run(700);
-    assert!(matches!(d.buho.picture(Eye::Right), Picture::Card(_)), "a question is shown");
+    assert!(matches!(d.buho.picture(FIRST), Picture::Card(_)), "a question is shown");
     d.run(60_000);
     assert_eq!((d.way_deg, d.sounds), (0.0, 0));
 }
@@ -253,22 +256,28 @@ fn a_number_replaces_the_eyes_for_seconds() {
     let mut d = Desk::ready();
     d.say(r#"{"do":"state","state":"message","source":"mail","count":3,"icon":"mail"}"#);
     d.run(400);
-    assert!(
-        matches!(d.buho.picture(Eye::Right), Picture::Card(_)) && matches!(d.buho.picture(Eye::Left), Picture::Card(_))
-    );
+    assert!(matches!(d.buho.picture(FIRST), Picture::Card(_)));
+    assert!(buho_core::ONE_DISPLAY || matches!(d.buho.picture(Eye::Left), Picture::Card(_)));
     d.run(3000);
-    assert!(matches!(d.buho.picture(Eye::Right), Picture::Eye(_)));
+    assert!(matches!(d.buho.picture(FIRST), Picture::Eye(_)));
 }
 
 #[test]
 fn a_question_interrupts_a_long_raw_command_and_a_done_does_not() {
     let mut d = Desk::ready();
-    d.say(r#"{"do":"look","yaw":60,"hold_ms":60000}"#);
+    // With the joint this body has: the head is held far from every place it rests in.
+    let (line, joint, held) = if buho_core::NO_YAW {
+        (r#"{"do":"look","pitch":28,"hold_ms":60000}"#, 1, 28.0)
+    } else {
+        (r#"{"do":"look","yaw":60,"hold_ms":60000}"#, 0, 60.0)
+    };
+    d.say(line);
     d.say(r#"{"do":"state","state":"done","source":"run/a"}"#);
     d.run(5000);
-    assert!((d.at[0] - 60.0).abs() < 0.1);
+    assert!((d.at[joint] - held).abs() < 0.1);
     d.say(r#"{"do":"state","state":"needs_you","source":"claude/a"}"#);
     d.run(12_000);
+    assert!((d.at[joint] - held).abs() > 8.0, "it let go of the held angle");
     assert!(d.at[0].abs() < 1.0);
 }
 
@@ -308,5 +317,7 @@ fn the_eyes_are_lit_and_different_from_each_other_only_a_little() {
             lit[n] += page.iter().map(|b| b.count_ones()).sum::<u32>();
         }
     }
-    assert!(lit[0] > 500 && lit[1] > 500, "{lit:?}");
+    // One display has both eyes on it, and there is no second one to light.
+    let second = if buho_core::ONE_DISPLAY { lit[1] == 0 } else { lit[1] > 500 };
+    assert!(lit[0] > 500 && second, "{lit:?}");
 }

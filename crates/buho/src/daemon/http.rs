@@ -63,8 +63,11 @@ fn scene() -> Value {
     json!({
         "axis_z": p::JOINTS_PITCH_AXIS_Z_MM, "eye_spacing": p::HEAD_EYE_SPACING_MM, "glass_x": p::SIM_GLASS_X_MM, "eye_z": p::SIM_EYE_Z_MM,
         "lit": [p::SIM_LIT_WIDTH_MM, p::SIM_LIT_HEIGHT_MM],
+        "view": [p::SIM_VIEW_REACH_MM, p::SIM_VIEW_AIM_Z_MM],
         "yaw": [p::JOINTS_YAW_MIN_DEG, p::JOINTS_YAW_MAX_DEG], "pitch": [p::JOINTS_PITCH_MIN_DEG, p::JOINTS_PITCH_MAX_DEG],
         "meshes": meshes,
+        "robot": p::ROBOT_NAME,
+        "displays": p::DISPLAYS_COUNT,
         "faces": buho_core::FACES,
         "moves": buho_proto::MoveName::ALL.iter().map(|m| m.slug()).collect::<Vec<_>>(),
     })

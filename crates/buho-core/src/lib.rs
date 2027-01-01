@@ -41,5 +41,11 @@ pub const FACES: [&str; eyes_core::Expression::ALL.len()] = {
     names
 };
 
+/// This body has one display for both eyes, and not one for each.
+pub const ONE_DISPLAY: bool = buho_params::DISPLAYS_COUNT == 1;
+
+/// This body has no joint that turns the head.
+pub const NO_YAW: bool = motion::MAX[0] - motion::MIN[0] < 1.0;
+
 /// Milliseconds since the robot started. 64 bits: a desk robot stays plugged in for longer than the 49 days of 32.
 pub type Ms = u64;

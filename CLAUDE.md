@@ -4,6 +4,7 @@ A USB desk robot head that shows software events as body language. Read `docs/sp
 
 - Numbers only in `hardware/params.toml`, with their tag. Generated files say so in their first line and are never edited by hand.
 - Files marked "Olivaw makerkit file" are changed only in `../olivaw-makerkit/kit`.
+- The software serves more than one robot (`docs/software/bodies.md`). A change of behaviour must pass for every body: `scripts/verify.sh` runs them.
 - Logic in small `no_std` crates that are tested on the computer; hardware only in `firmware/`. No big files.
 - The esp-* crates are one pinned set, the same as `../lazaro/firmware`. Never bump one alone.
 - True only: designed, simulated, printed, flashed and measured are five different words.

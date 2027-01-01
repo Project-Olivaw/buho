@@ -20,7 +20,7 @@ name that is allowed.
 | `{"do":"seen"}` | | The same as a pat |
 | `{"do":"look","yaw":40,"pitch":10}` | `yaw`, `pitch` in degrees, one of them is enough; optional `speed` 0.05 to 1, `hold_ms` | Turns the head |
 | `{"do":"face","face":"love"}` | `face`; optional `hold_ms` | An expression |
-| `{"do":"show","icon":"mail","count":3}` | `icon`, `count`, `text` (up to 5 characters) or `drawing`; optional `hold_ms` | An icon on one eye, a number or text on the other |
+| `{"do":"show","icon":"mail","count":3}` | `icon`, `count`, `text` (up to 5 characters) or `drawing`; optional `hold_ms` | An icon on one eye, a number or text on the other. A robot with one display shows them side by side |
 | `{"do":"page","eye":"left","page":0,"data":"..."}` | `eye`, `page` 0 to 7, `data`: 128 bytes in base64 | One strip of an own drawing, see below |
 | `{"do":"move","move":"nod","times":2}` | `move`; optional `times` | A move with a name |
 | `{"do":"sound","sound":"greeting"}` | `sound` | Only heard when it is not muted |
@@ -59,7 +59,10 @@ the robot. Send the strips that you need, then `{"do":"show","drawing":true}`. T
 ## Which robot is it
 
 USB vendor and product number are 303a:3001, the ones of Espressif's serial example, and other robots of Project Olivaw have the same. The name is in the USB **serial number**,
-`buho-` and three bytes of the chip's address. The daemon opens no port without that name.
+the robot's name, a dash and three bytes of the chip's address: `buho-a1b2c3`. The daemon opens no port without a name it knows (`ROBOTS` in `crates/buho-proto`).
+
+**Other robots.** The same lines are spoken by every [body](bodies.md) of this software. `info` says which one it is in `robot`, and what it has: `yaw_min` and
+`yaw_max` both zero mean that it cannot turn, `"eye_right":false` that it has one display. Nothing else differs, and a program does not have to look.
 
 ## Later versions
 

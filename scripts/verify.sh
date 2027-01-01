@@ -11,6 +11,10 @@ step() { printf '\n==> %s\n' "$*"; }
 # One heavy job at a time, with a memory limit, on a Mac; elsewhere it runs as it is.
 heavy() { if [[ "$(uname)" == Darwin ]]; then python3 hardware/print/olivaw_print/guard.py 4 1500 "$@"; else "$@"; fi; }
 
+# Other bodies that run this software (docs/software/bodies.md), when they are checked out beside this repository.
+BODIES=()
+for body in ../vigia; do [[ -f "$body/hardware/params.toml" ]] && BODIES+=("$body"); done
+
 step "one source of truth"
 python3 - <<'PY'
 import math, pathlib, re, sys, tomllib
@@ -36,6 +40,11 @@ step "Rust: format, lints, tests (core, protocol, limits, daemon end to end)"
 cargo fmt --check
 heavy cargo clippy -q --all-targets -- -D warnings
 heavy cargo test -q
+for body in "${BODIES[@]}"; do
+  step "the same lints and tests for the body in $body"
+  BUHO_BODY="$body" heavy cargo clippy -q --all-targets -- -D warnings
+  BUHO_BODY="$body" heavy cargo test -q
+done
 heavy cargo build -q
 
 step "TypeScript SDK"
@@ -56,6 +65,7 @@ if [[ "$QUICK" != "--quick" ]]; then
     step "firmware for the ESP32-S2"
     # shellcheck disable=SC1090
     (source ~/export-esp.sh && cd firmware && cargo fmt --check)
+    for body in "${BODIES[@]}"; do BUHO_BODY="$body" scripts/firmware.sh clippy --release -q -- -D warnings; done
     scripts/firmware.sh clippy --release -q -- -D warnings
     scripts/firmware.sh build --release -q
   else

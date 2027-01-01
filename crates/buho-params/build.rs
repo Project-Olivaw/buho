@@ -1,11 +1,21 @@
 //! Turns `hardware/params.toml` into constants: `[motion] settle_off_ms` becomes `MOTION_SETTLE_OFF_MS`.
+//!
+//! The file is the one of the body this build is for. Without `BUHO_BODY` that is this repository. With it, it is
+//! the folder named there (a path from this repository's root, or a whole path): another desk robot with the same
+//! mind, such as `../vigia`.
 
 use std::fmt::Write as _;
 use std::path::Path;
 
 fn main() {
     let root = std::env::var("CARGO_MANIFEST_DIR").unwrap_or_default();
-    let path = Path::new(&root).join("../../hardware/params.toml");
+    let repository = Path::new(&root).join("../..");
+    println!("cargo:rerun-if-env-changed=BUHO_BODY");
+    let body = match std::env::var("BUHO_BODY") {
+        Ok(folder) if !folder.is_empty() => repository.join(folder), // a whole path replaces the root
+        _ => repository,
+    };
+    let path = body.join("hardware/params.toml");
     println!("cargo:rerun-if-changed={}", path.display());
     println!("cargo:rerun-if-changed=build.rs");
     let text = match std::fs::read_to_string(&path) {

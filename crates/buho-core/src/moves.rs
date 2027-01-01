@@ -26,6 +26,9 @@ pub struct Move {
     pub mirror: bool,
 }
 
+/// How much of a sideways step a body without a yaw joint nods.
+const SIDE_AS_NOD: f32 = 0.4;
+
 macro_rules! steps {
     ($($t:literal: $y:literal, $p:literal);+ $(;)?) => { &[$(Step { at_ms: $t, yaw: $y, pitch: $p }),+] };
 }
@@ -59,13 +62,17 @@ pub const fn get(name: MoveName) -> Move {
 
 impl Move {
     /// The offsets wanted `t` milliseconds after the start, `None` when it is over.
+    ///
+    /// A body that cannot turn its head plays the sideways part of a move as a smaller nod, so that a shake of
+    /// the head or a look around is still something to see on it.
     pub fn at(&self, t: u32, mirrored: bool) -> Option<[f32; 2]> {
         if t >= u32::from(self.len_ms) {
             return None;
         }
         let step = self.steps.iter().rev().find(|s| u32::from(s.at_ms) <= t)?;
         let sign = if mirrored && self.mirror { -1.0 } else { 1.0 };
-        Some([sign * f32::from(step.yaw), f32::from(step.pitch)])
+        let (yaw, pitch) = (sign * f32::from(step.yaw), f32::from(step.pitch));
+        Some(if crate::NO_YAW { [0.0, pitch + SIDE_AS_NOD * yaw] } else { [yaw, pitch] })
     }
 }
 
@@ -86,6 +93,18 @@ mod tests {
         }
     }
 
+    /// Whatever joints the body has, every move is something to see on it.
+    #[test]
+    fn no_move_is_lost_on_any_body() {
+        for &name in MoveName::ALL {
+            let m = get(name);
+            let offsets = || (0..u32::from(m.len_ms)).step_by(20).filter_map(|t| m.at(t, false));
+            let most = offsets().map(|o| o[0].abs().max(o[1].abs())).fold(0.0, f32::max);
+            assert!(most >= 4.0, "{name:?} moves the head by {most} degrees at most");
+            assert!(!crate::NO_YAW || offsets().all(|o| o[0] == 0.0), "{name:?} asks for a joint that is not there");
+        }
+    }
+
     /// The servos can follow: every step gets to at least two thirds of its way before the next one, and the head is home at the end.
     #[test]
     fn the_head_keeps_up_with_every_move() {
@@ -100,10 +119,9 @@ mod tests {
             }
             let mut from = base;
             for (i, s) in m.steps.iter().enumerate() {
-                let to = [
-                    (base[0] + f32::from(s.yaw)).clamp(MIN[0], MAX[0]),
-                    (base[1] + f32::from(s.pitch)).clamp(MIN[1], MAX[1]),
-                ];
+                // As this body plays the step: one without a yaw joint nods its sideways part.
+                let offset = m.at(u32::from(s.at_ms), false).unwrap_or([0.0, 0.0]);
+                let to = [(base[0] + offset[0]).clamp(MIN[0], MAX[0]), (base[1] + offset[1]).clamp(MIN[1], MAX[1])];
                 let end = m.steps.get(i + 1).map_or(m.len_ms, |n| n.at_ms);
                 for t in (u32::from(s.at_ms)..u32::from(end)).step_by(period as usize) {
                     motion.step(u64::from(1000 + t), to, m.speed, true);

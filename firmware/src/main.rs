@@ -80,6 +80,8 @@ async fn main(spawner: Spawner) -> ! {
         Err(e) => log::error!("control does not start: {e:?}"),
     }
     let [left, right] = board.eyes;
+    // A body with one display has it on the left bus, and the mind is told that the right one is not there.
+    let right = if buho_core::ONE_DISPLAY { None } else { right };
     spawn(spawner, "left eye", eye::run(0, left));
     spawn(spawner, "right eye", eye::run(1, right));
     spawn(spawner, "usb", usb::run(board.usb, serial));

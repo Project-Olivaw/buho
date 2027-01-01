@@ -2,8 +2,7 @@
 
 use buho_params as p;
 use buho_proto::{
-    BenchPart, Code, Command, Event, Eye, Info, Joint, Look, Page, ROBOT, Rejected, Show, State, TouchKind, VERSION,
-    decode,
+    BenchPart, Code, Command, Event, Info, Joint, Look, Page, Rejected, Show, State, TouchKind, VERSION, decode,
 };
 use eyes_core::Expression;
 use voice_core::{Mood, Telemetry};
@@ -11,7 +10,7 @@ use voice_core::{Mood, Telemetry};
 use super::{Buho, OnShow, RawLook};
 use crate::Ms;
 use crate::bench::Bench;
-use crate::card::{Card, number};
+use crate::card::{self, number};
 use crate::motion::{MAX, MIN, limit};
 
 impl Buho {
@@ -37,7 +36,7 @@ impl Buho {
     pub fn introduce(&mut self) {
         let text = |t: &str| heapless::String::try_from(t).unwrap_or_default();
         let info = Info {
-            robot: text(ROBOT),
+            robot: text(p::ROBOT_NAME),
             v: VERSION,
             fw: text(self.id.fw),
             serial: self.id.serial.clone(),
@@ -154,17 +153,8 @@ impl Buho {
 }
 
 fn on_show(now: Ms, show: &Show) -> OnShow {
-    let text = show.text.clone().or_else(|| show.count.map(number)).map(Card::Text);
-    let mut cards = [None, None];
-    match (show.icon.map(Card::Icon), text) {
-        // The robot's right display is the one a person reads first.
-        (Some(icon), text) => {
-            cards[Buho::side(Eye::Right)] = Some(icon);
-            cards[Buho::side(Eye::Left)] = text;
-        }
-        (None, text) => cards = [text.clone(), text],
-    }
-    OnShow { cards, drawing: show.drawing, until: now + Ms::from(show.hold_ms) }
+    let text = show.text.clone().or_else(|| show.count.map(number));
+    OnShow { cards: card::place(show.icon, text), drawing: show.drawing, until: now + Ms::from(show.hold_ms) }
 }
 
 const _: () = assert!(p::MOTION_HOST_TIMEOUT_S >= 10, "the computer sends a sign of life every 4 seconds");

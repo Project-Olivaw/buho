@@ -21,7 +21,7 @@ use crate::system;
 
 const PACKET: usize = 64;
 /// Espressif's vendor number with the number of its serial example. Other robots of this project use the same pair, so programs must look at the
-/// serial number, which starts with `buho-`. Before anybody sells one: ask for an own number at github.com/espressif/usb-pids.
+/// serial number, which starts with the robot's name (`buho-`, or the name of the body the firmware was built for). Before anybody sells one: ask for an own number at github.com/espressif/usb-pids.
 const VID_PID: (u16, u16) = (0x303A, 0x3001);
 const TOUCH_BAUD: u32 = 1200;
 
@@ -38,7 +38,7 @@ static SERIAL: StaticCell<String<24>> = StaticCell::new();
 #[embassy_executor::task]
 pub async fn run(pins: UsbPins, chip: String<16>) {
     let serial = SERIAL.init(String::new());
-    let _ = write!(serial, "{}-{chip}", buho_proto::ROBOT);
+    let _ = write!(serial, "{}-{chip}", buho_params::ROBOT_NAME);
     let mut config = Config::new(VID_PID.0, VID_PID.1);
     config.manufacturer = Some("Project Olivaw");
     config.product = Some("desk robot");

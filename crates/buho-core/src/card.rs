@@ -17,6 +17,28 @@ pub enum Card {
     Icon(Icon),
     /// Up to five letters, as large as they fit.
     Text(Text),
+    /// An icon on the left and letters beside it, for a robot with one display.
+    Both(Icon, Text),
+}
+
+/// Where an icon and letters go, for the left and the right display.
+///
+/// On a pair the icon is on the robot's right display, which a person reads first, and the letters on the other.
+/// On a robot with one display they share it.
+pub fn place(icon: Option<Icon>, text: Option<Text>) -> [Option<Card>; 2] {
+    if crate::ONE_DISPLAY {
+        let card = match (icon, text) {
+            (Some(icon), Some(text)) => Some(Card::Both(icon, text)),
+            (Some(icon), None) => Some(Card::Icon(icon)),
+            (None, text) => text.map(Card::Text),
+        };
+        return [card, None];
+    }
+    let text = text.map(Card::Text);
+    match icon {
+        Some(icon) => [text, Some(Card::Icon(icon))],
+        None => [text.clone(), text],
+    }
 }
 
 /// A number as text: 1000 and more is `999+`.
@@ -28,6 +50,19 @@ pub fn number(n: u32) -> Text {
         core::fmt::Write::write_fmt(&mut t, format_args!("{n}"))
     };
     t
+}
+
+/// Width of the icon's part of a display that it shares with letters.
+const ICON_PART: usize = 56;
+
+/// Dots per dot of the font, so that `letters` fill what is left beside an icon.
+const fn scale_beside(letters: usize) -> usize {
+    match letters {
+        0..=2 => 5,
+        3 => 4,
+        4 => 3,
+        _ => 2,
+    }
 }
 
 /// Dots per dot of the font, so that `letters` fill the display.
@@ -52,16 +87,26 @@ impl Card {
                 let rows = icons::rows(*icon);
                 dots(out, top, x0, y0, K, 16, 16, |x, y| rows[y] >> (15 - x) & 1 == 1);
             }
-            Self::Text(text) => {
-                let k = scale(text.len());
-                let width = (text.len() * 6).saturating_sub(1) * k;
-                let (x0, y0) = ((WIDTH - width.min(WIDTH)) / 2, (HEIGHT - 7 * k) / 2);
-                for (i, c) in text.chars().enumerate() {
-                    let Some(rows) = font::glyph(c) else { continue };
-                    dots(out, top, x0 + i * 6 * k, y0, k, 5, 7, |x, y| rows[y] >> (4 - x) & 1 == 1);
-                }
+            Self::Text(text) => letters(out, top, text, scale(text.len()), 0, WIDTH),
+            Self::Both(icon, text) => {
+                const K: usize = 3;
+                let rows = icons::rows(*icon);
+                dots(out, top, (ICON_PART - 16 * K) / 2, (HEIGHT - 16 * K) / 2, K, 16, 16, |x, y| {
+                    rows[y] >> (15 - x) & 1 == 1
+                });
+                letters(out, top, text, scale_beside(text.len()), ICON_PART, WIDTH - ICON_PART);
             }
         }
+    }
+}
+
+/// Draws `text` with `k` dots for each dot of the font, in the middle of the part that begins at `left`.
+fn letters(out: &mut PageData, top: usize, text: &Text, k: usize, left: usize, part: usize) {
+    let width = (text.len() * 6).saturating_sub(1) * k;
+    let (x0, y0) = (left + (part - width.min(part)) / 2, (HEIGHT - 7 * k) / 2);
+    for (i, c) in text.chars().enumerate() {
+        let Some(rows) = font::glyph(c) else { continue };
+        dots(out, top, x0 + i * 6 * k, y0, k, 5, 7, |x, y| rows[y] >> (4 - x) & 1 == 1);
     }
 }
 
@@ -123,6 +168,25 @@ mod tests {
         for t in ["8", "88", "888", "8888", "88888"] {
             let (n, edge) = lit(&Card::Text(Text::try_from(t).unwrap()));
             assert!(n > 1000 && !edge, "{t} {n}");
+        }
+    }
+
+    #[test]
+    fn an_icon_and_letters_share_one_display() {
+        for &icon in Icon::ALL {
+            for t in ["8", "88", "888", "8888", "88888"] {
+                let card = Card::Both(icon, Text::try_from(t).unwrap());
+                let (mut left, mut right, mut edge) = (0u32, 0u32, false);
+                let mut page = [0; 128];
+                for p in 0..8 {
+                    card.draw_page(p, &mut page);
+                    left += page[..ICON_PART].iter().map(|b| b.count_ones()).sum::<u32>();
+                    right += page[ICON_PART..].iter().map(|b| b.count_ones()).sum::<u32>();
+                    // Nothing touches the rim, and nothing of one part lies in the other.
+                    edge |= [0, ICON_PART - 1, ICON_PART, WIDTH - 1].iter().any(|&column| page[column] != 0);
+                }
+                assert!(left > 200 && right > 150 && !edge, "{icon:?} with {t}: {left} and {right}");
+            }
         }
     }
 

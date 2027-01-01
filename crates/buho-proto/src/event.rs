@@ -45,7 +45,7 @@ pub enum Event {
 /// Body of `info`.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Info {
-    /// Always [`crate::ROBOT`].
+    /// One of [`crate::ROBOTS`].
     pub robot: heapless::String<16>,
     /// Protocol version.
     pub v: u8,

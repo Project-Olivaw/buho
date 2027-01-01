@@ -18,7 +18,8 @@ scripts/flash.sh --check      # only: is it there, does it answer
 ```
 
 The first time on a new board the buttons have to help: hold **0**, press **RST**, let go of **0**. Later the script does it over USB. Stop `buho daemon` before, it holds the
-port. Boards of other robots are never touched: the script looks for the serial number `buho-...`.
+port. Boards of other robots are never touched: the script looks for the serial number that starts with the robot's own name,
+`buho-...` here, and the name of [another body](bodies.md) when it is built for one.
 
 ## The first ten minutes, one part at a time
 
