@@ -32,11 +32,21 @@ impl Desk {
         Self { home, port, daemon: None }
     }
 
+    /// The port was free a moment ago. Another test or another program can take it before the daemon does: then a new desk, with a new port.
     fn with_robot() -> Self {
-        let mut d = Self::empty();
-        d.daemon = Some(d.command(&["sim", "--no-open"]).stdout(Stdio::null()).stderr(Stdio::null()).spawn().unwrap());
-        d.wait("the robot", |s| s["report"].is_object());
-        d
+        for _ in 0..3 {
+            let mut d = Self::empty();
+            d.daemon =
+                Some(d.command(&["sim", "--no-open"]).stdout(Stdio::null()).stderr(Stdio::null()).spawn().unwrap());
+            let end = Instant::now() + Duration::from_secs(6);
+            while Instant::now() < end {
+                if d.status()["report"].is_object() {
+                    return d;
+                }
+                std::thread::sleep(Duration::from_millis(40));
+            }
+        }
+        panic!("the simulated robot did not start, three times in a row");
     }
 
     fn command(&self, args: &[&str]) -> Command {
